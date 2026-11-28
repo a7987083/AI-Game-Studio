@@ -1,17 +1,19 @@
 {
-  "stage": "bootstrap",
+  "stage": "collection-bootstrap",
+  "purpose": "public-installable-agent-skills-collection",
   "branch": "dev",
-  "stableBaseline": "none",
+  "stableBaseline": null,
   "registeredSources": 7,
   "approvedRevisions": 0,
   "verifiedMirrors": 0,
-  "installedSkills": 0,
+  "packagedSkills": 0,
+  "release": "none",
   "ci": "not-configured",
-  "tests": "not-yet-run",
-  "device": "unverified",
+  "tests": "not-run-in-this-change",
+  "skillRouting": "deferred-until-joint-audit",
   "blockers": [
-    "network access for git clone",
-    "independent mirror repositories not created",
-    "exact revision and file-level licensing review"
+    "exact revision and file-level redistribution review",
+    "independent approved source backups",
+    "clean-environment install and release validation"
   ]
 }

@@ -1,7 +1,11 @@
-# Roadmap
+# 技能库路线图
 
-- Stage 1: register sources, establish authority and license gates.
-- Stage 2: verify exact upstream revisions and licenses; create independent mirrors for eligible scope; verify offline backups.
-- Stage 3: build router, adapters, permission and quality gates; resolve known animation false positives and paid API consent issue without changing upstream history.
-- Stage 4: scheduled read-only candidate checks, review PRs, safe regression and offline distribution.
-- Stage 5: build and playtest an end-to-end Bilibili Toy game; only then promote a stable production release.
+1. 确立公开、通用、可安装的技能资源库定位（当前阶段）。
+2. 收集七个候选上游，核对精确 Commit、文件级许可、安全及依赖；备份获准范围，验证离线恢复。
+3. 审计实际技能定义、脚本、工具需求及适用客户端，建立能力索引；对重复、冲突与依赖形成审计记录。
+4. 根据审计和实测建立统一入口、优先级及冲突处理规则，不预设数值权重。
+5. 实现定期候选更新、人工许可与安全审批、兼容性测试、稳定版本锁定和回滚。
+6. 自动生成完整离线 ZIP、校验和、许可声明、安装说明及 Release；验证干净环境安装。
+7. 使用代表性游戏项目在仓库之外进行端到端验收，记录结果，逐步改善技能库。
+
+非目标：在本仓库存放商业游戏项目、生成素材或部署在线 AI 生成服务。

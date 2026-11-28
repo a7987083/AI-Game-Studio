@@ -1,9 +1,9 @@
-# Mirror and update policy
+# 上游备份与自动更新规范
 
-1. Register source and scope. Inspect licenses, notices, dependencies, scripts and bundled asset rights at an exact commit.
-2. Create an independently owned backup repository only after redistribution approval for the intended scope. A public upstream is not permission to republish everything. Preserve original copyright notices.
-3. Fetch the approved commit and keep a protected, uniquely named stable ref/tag. Do not use destructive push --mirror, force push, pruning of approved refs, or rewrite history. For a monorepo plugin use an independently reviewed scoped snapshot, retaining provenance.
-4. Verify a fresh clone and offline bundle against the approved revision and record checksum and source commit.
-5. Only then set stable lock, activate skill and add local install mapping. References must point to an owned backup, not a moving upstream branch.
-6. Check candidate HEADs at most once per day; one serial git ls-remote per candidate, no retry loop. Updates require human review, test evidence and non-destructive promotion. A deleted upstream must not remove the stable mirror or offline bundle.
-7. CI must not execute candidate scripts or possess generation credentials. Use least privilege. The bootstrap has no scheduled workflow yet.
+- 仅对明确许可再分发的范围建立独立快照或镜像。保留来源 URL、精确 Commit、原始许可证和版权声明。没有明确许可的来源仅登记链接。
+- 保全稳定版本的独立引用及离线 ZIP，记录 SHA-256；验证从备份恢复，不依赖上游继续存在。禁止破坏性镜像覆盖、强推和自动删除稳定备份。
+- 候选更新采用低频 Git 查询，默认每日一次、串行检查。上游不可用时保留稳定版本，不循环重试。
+- 任何候选版本先核对许可、文件变化、脚本和依赖安全、兼容性，再审批晋升。自动检查不等于自动授权；不得自动运行未审计的上游代码。
+- 发布只包含批准的稳定版本；输出 ZIP、校验和、来源清单、原始许可与安装说明。通过干净环境安装验证后才标记稳定。
+- CI 只承担同步检查、审计、测试和打包，不运行付费生成，不使用生成服务凭据。
+- 当前仅有登记及只读检查工具，定时工作流、镜像与 Release 尚未建立。

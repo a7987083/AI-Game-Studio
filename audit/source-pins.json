@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-28",
+  "purpose": "Candidate provenance only; not a stable installation or redistribution approval",
+  "sources": [
+    {
+      "id": "gamedev",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+      "tree": "f694e16f8d38e62f61d3287f79b3ffb70c3b943a",
+      "scope": ".",
+      "rootLicense": "Apache-2.0",
+      "files": 295,
+      "archiveSha256": "cd4d3ac5ba0cad2261c5729623360fa794de13565ab85398df8c19549fc6420d",
+      "localTreeVerified": true,
+      "redistributionApproved": false,
+      "status": "candidate"
+    },
+    {
+      "id": "sprite-forge",
+      "repo": "0x0funky/agent-sprite-forge",
+      "commit": "25203d03900b46b444bdd72a75768c33d1895ad6",
+      "tree": "06f5075fe7c4b5014b42e163f18834624f1ca6c5",
+      "scope": ".",
+      "rootLicense": "MIT",
+      "files": 875,
+      "archiveSha256": "0306a1f370f85e91a5e03abd9c814bbdf4193e5349144706b899f47b8b8e208d",
+      "localTreeVerified": true,
+      "redistributionApproved": false,
+      "status": "candidate"
+    },
+    {
+      "id": "img2game2d",
+      "repo": "MrFaraidun/img2game2d",
+      "commit": "aad3b73026eba631c47a3e674c98d048362cc6f0",
+      "tree": "6c2a82d1d1b8ca8f42fe3a7ff07a6075a988ab5e",
+      "scope": ".",
+      "rootLicense": "Apache-2.0",
+      "files": 574,
+      "archiveSha256": "0929cf86ff3891ba0bc33db754ccef3cdccff900259767543815ba05dc1ad9f1",
+      "localTreeVerified": true,
+      "redistributionApproved": false,
+      "status": "candidate"
+    },
+    {
+      "id": "game-dev-skills",
+      "repo": "Yuki001/game-dev-skills",
+      "commit": "ef297c3b2e04c1000c9a1b9df88bc0296423abfb",
+      "tree": "ec0d15f62758b39ac4b36fb28fa24a331519f9ce",
+      "scope": ".",
+      "rootLicense": "unconfirmed",
+      "files": 252,
+      "archiveSha256": "401a8718236497de9762718c1c4c58d43965c6e905aedd31a671af6e6ea1e9f3",
+      "localTreeVerified": true,
+      "redistributionApproved": false,
+      "status": "reference-only"
+    },
+    {
+      "id": "openai-game-studio",
+      "repo": "openai/plugins",
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "tree": "a7f3146f796196ee21d7477fe8cdcd096c1aadf5",
+      "scope": "plugins/game-studio",
+      "rootLicense": "unverified",
+      "files": null,
+      "archiveSha256": null,
+      "localTreeVerified": false,
+      "redistributionApproved": false,
+      "status": "candidate"
+    },
+    {
+      "id": "agentic-gamedev",
+      "repo": "abagames/agentic-gamedev-skills",
+      "commit": "4ed8d751d08b5c1be14ccca02ce0b9a9bea60593",
+      "tree": "469046411896fbade06910b1c157fa4d21da2b43",
+      "scope": ".",
+      "rootLicense": "unverified",
+      "files": null,
+      "archiveSha256": null,
+      "localTreeVerified": false,
+      "redistributionApproved": false,
+      "status": "candidate"
+    },
+    {
+      "id": "bindaksu-gamedev",
+      "repo": "bindaksu/gamedev-skills",
+      "commit": "1ec60d3ba6585021c8d16a5c6db77c8c14425d9e",
+      "tree": "287c7d7060917e35dbaefe11d74096f87791469c",
+      "scope": ".",
+      "rootLicense": "unverified",
+      "files": null,
+      "archiveSha256": null,
+      "localTreeVerified": false,
+      "redistributionApproved": false,
+      "status": "candidate"
+    }
+  ]
+}

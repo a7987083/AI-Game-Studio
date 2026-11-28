@@ -1,18 +1,22 @@
 {
-  "stage": "collection-bootstrap",
+  "stage": "source-collection",
   "purpose": "public-installable-agent-skills-collection",
   "branch": "dev",
   "stableBaseline": null,
   "registeredSources": 7,
+  "exactCandidatePins": 7,
+  "localVerifiedArchives": 4,
   "approvedRevisions": 0,
   "verifiedMirrors": 0,
   "packagedSkills": 0,
   "release": "none",
   "ci": "not-configured",
-  "tests": "not-run-in-this-change",
+  "tests": "3 local source backup tests passed; live collection unverified",
   "skillRouting": "deferred-until-joint-audit",
   "blockers": [
-    "exact revision and file-level redistribution review",
+    "3 missing full source archives",
+    "local github.com DNS failure",
+    "file-level redistribution review",
     "independent approved source backups",
     "clean-environment install and release validation"
   ]

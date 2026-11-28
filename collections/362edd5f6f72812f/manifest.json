@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "kind": "source-collection-preview",
+  "version": "0.1.0",
+  "approval": "Root software licenses and selected source/documentation paths reviewed at pinned revisions. Not a full security, dependency, installability, or asset clearance audit.",
+  "sources": [
+    {
+      "id": "gamedev",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+      "license": "Apache-2.0",
+      "licenseBlob": "c7fc0c6d59cb8129a0e30fe13f5a6118f3933c44",
+      "paths": [
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "CHANGELOG.md",
+        ".claude-plugin",
+        "router",
+        "skills",
+        "scripts",
+        "templates",
+        "evals",
+        "tests"
+      ],
+      "excluded": "Documentation artwork and sponsor logos; repository automation.",
+      "skillFiles": 80
+    },
+    {
+      "id": "sprite-forge",
+      "repo": "0x0funky/agent-sprite-forge",
+      "commit": "25203d03900b46b444bdd72a75768c33d1895ad6",
+      "license": "MIT",
+      "licenseBlob": "5c7720b24e8d24177847e32f8fa498328167f6ba",
+      "paths": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "README.md",
+        "README.zh-CN.md",
+        "CHANGELOG.md",
+        ".claude-plugin",
+        "skills",
+        "shared",
+        "tools",
+        "docs",
+        "requirements.txt",
+        "requirements-codeart.txt",
+        "requirements-dev.txt"
+      ],
+      "excluded": "src demo images/videos, test fixtures and repository-only files.",
+      "skillFiles": 5
+    },
+    {
+      "id": "img2game2d",
+      "repo": "MrFaraidun/img2game2d",
+      "commit": "aad3b73026eba631c47a3e674c98d048362cc6f0",
+      "license": "Apache-2.0",
+      "licenseBlob": "46b4320f3479f955c1136215a8b585366ba2bdd3",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "CHANGELOG.md",
+        "SKILL.md",
+        "cli.py",
+        "bin",
+        "core",
+        "docs",
+        "forge",
+        "grimoire",
+        "prompts",
+        "schemas",
+        "templates",
+        "img2game2d.config.json"
+      ],
+      "excluded": "Characters, example renders, exports, viewer symlink, optional studio frontend and generated graph.",
+      "skillFiles": 1
+    },
+    {
+      "id": "agentic-gamedev",
+      "repo": "abagames/agentic-gamedev-skills",
+      "commit": "4ed8d751d08b5c1be14ccca02ce0b9a9bea60593",
+      "license": "MIT",
+      "licenseBlob": "0cb34e3f6a4fbc564d578beb485d104c2f3aa8ef",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "README.ja.md",
+        "AGENTS.md",
+        "PLUGIN_RELEASE.md",
+        ".agents",
+        ".claude-plugin",
+        "plugins",
+        "plugin-bundles",
+        "tools"
+      ],
+      "excluded": "Repository automation and unrelated root metadata. Original plugin licenses retained.",
+      "skillFiles": 76
+    },
+    {
+      "id": "bindaksu-gamedev",
+      "repo": "bindaksu/gamedev-skills",
+      "commit": "1ec60d3ba6585021c8d16a5c6db77c8c14425d9e",
+      "license": "MIT",
+      "licenseBlob": "8c087f096db51a54315ca9f7b885c2d18ab9e7c4",
+      "paths": [
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
+        "docs",
+        "skills",
+        "tools",
+        "install.sh"
+      ],
+      "excluded": "Generated website and repository automation.",
+      "skillFiles": 46
+    }
+  ],
+  "excluded": [
+    {
+      "id": "game-dev-skills",
+      "repo": "Yuki001/game-dev-skills",
+      "reason": "No redistribution license confirmed; link only."
+    },
+    {
+      "id": "openai-game-studio",
+      "repo": "openai/plugins",
+      "reason": "No LICENSE at pinned root or plugin scope; plugin manifest alone not used as redistribution approval."
+    }
+  ]
+}

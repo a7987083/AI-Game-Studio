@@ -42,8 +42,13 @@ def validate_plan(plan):
         if row["license"] not in ("MIT", "Apache-2.0"):
             raise ValueError("source license not approved for this preview")
         paths = row["paths"]
-        if not paths or "LICENSE" not in paths or len(set(paths)) != len(paths) or not all(safe_path(p) for p in paths):
+        if not paths or len(set(paths)) != len(paths) or not all(safe_path(p) for p in paths):
             raise ValueError("invalid source scope")
+        if row.get("licenseEvidence") == "plugin-manifest":
+            if row["repo"] != "openai/plugins" or row.get("scope") != "plugins/game-studio" or row["license"] != "MIT" or ".codex-plugin" not in paths:
+                raise ValueError("invalid plugin license scope")
+        elif "LICENSE" not in paths or row.get("scope"):
+            raise ValueError("missing root license or unsupported scope")
         if row["license"] == "Apache-2.0" and row["id"] == "gamedev" and "NOTICE" not in paths:
             raise ValueError("required NOTICE missing")
     if not seen:
@@ -91,13 +96,30 @@ def collect(row, destination):
             "https://github.com/" + row["repo"] + ".git", row["commit"])
         if git("rev-parse", "FETCH_HEAD") != row["commit"]:
             raise ValueError("commit mismatch")
-        if git("rev-parse", "FETCH_HEAD:LICENSE") != row["licenseBlob"]:
-            raise ValueError("reviewed LICENSE changed")
+        plugin = row.get("licenseEvidence") == "plugin-manifest"
+        selected = "FETCH_HEAD:" + row["scope"] if plugin else "FETCH_HEAD"
+        evidence = (row["scope"] + "/.codex-plugin/plugin.json") if plugin else "LICENSE"
+        if git("rev-parse", "FETCH_HEAD:" + evidence) != row["licenseBlob"]:
+            raise ValueError("reviewed license evidence changed")
+        if plugin:
+            metadata = json.loads(git("show", "FETCH_HEAD:" + evidence))
+            if metadata.get("license") != "MIT" or metadata.get("author", {}).get("name") != "OpenAI":
+                raise ValueError("unexpected plugin license or author")
         archive = work / "source.tar"
-        git("archive", "--format=tar", "--output=" + str(archive), "FETCH_HEAD", "--", *row["paths"])
+        git("archive", "--format=tar", "--output=" + str(archive), selected, "--", *row["paths"])
         destination.mkdir(parents=True, exist_ok=False)
         extract_source(archive, destination, row["paths"])
-        if not (destination / "LICENSE").is_file():
+        if plugin:
+            # Upstream manifest declares MIT, but no standalone copyright notice was supplied.
+            # Keep the declaration verbatim and add a clearly identified reference, not a fabricated upstream notice.
+            (destination / "LICENSE-REFERENCE.md").write_text(
+                "OpenAI Game Studio (author: OpenAI, as declared in the preserved upstream plugin manifest).\n"
+                "The upstream manifest declares MIT. No standalone upstream LICENSE was found at the pinned revision.\n"
+                "MIT license terms: https://opensource.org/license/mit\n"
+                "This reference is supplied by AI-Game-Studio; it is not an upstream copyright notice.\n"
+                "Brand assets are excluded.\n\n" + (ROOT / "docs" / "MIT-terms.txt").read_text(encoding="utf-8"),
+                encoding="utf-8")
+        elif not (destination / "LICENSE").is_file():
             raise ValueError("LICENSE not present in archived scope")
         count = sum(1 for p in destination.rglob("*") if p.is_file() and p.name == "SKILL.md")
         if not count:
@@ -148,8 +170,11 @@ def main():
         "Read the upstream README and SKILL.md; enable only the selected skill in a compatible client. "
         "Do not execute bundled scripts or use credentials until reviewed. Some demo assets, "
         "test fixtures and optional components are intentionally omitted; see manifest.json. "
-        "No shared router, automatic paid generation, or verified game production capability is claimed.\n",
+        "No shared router, automatic paid generation, or verified game production capability is claimed.\n"
+        "Six source collections are included. For the seventh, run python download-external.py or see EXTERNAL.md.\n",
         encoding="utf-8")
+    (bundle / "download-external.py").write_bytes((ROOT / "scripts" / "download_external.py").read_bytes())
+    (bundle / "EXTERNAL.md").write_bytes((ROOT / "docs" / "external-sources.md").read_bytes())
     target = out / "AI-Game-Studio-v0.1-source.zip"
     pack(bundle, target)
     digest = hashlib.sha256(target.read_bytes()).hexdigest()

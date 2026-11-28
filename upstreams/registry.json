@@ -55,7 +55,7 @@
       "url": "https://github.com/openai/plugins.git",
       "scope": "plugins/game-studio",
       "role": "visual-playtest",
-      "license": "MIT (plugin manifest; scope unverified)",
+      "license": "MIT",
       "status": "candidate",
       "approvedCommit": null,
       "mirror": null,

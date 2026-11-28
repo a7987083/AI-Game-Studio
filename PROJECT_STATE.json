@@ -1,21 +1,20 @@
 {
-  "stage": "v0.1-collection-workflow",
+  "stage": "v0.1.1-collection-configured",
   "purpose": "public-installable-agent-skills-collection",
-  "branch": "dev",
+  "branch": "main",
   "stableBaseline": null,
   "registeredSources": 7,
   "exactCandidatePins": 7,
-  "approvedPreviewSourceScopes": 5,
-  "referenceOnlySources": 2,
-  "verifiedPublicSnapshots": 0,
-  "packagedSkills": 0,
-  "release": "pending-workflow",
-  "ci": "configured-awaiting-run",
+  "approvedPreviewSourceScopes": 6,
+  "referenceOnlySources": 1,
+  "verifiedPublicSnapshots": 1,
+  "packagedSkills": 208,
+  "release": "v0.1.0-preview.362edd5f6f72812f; v0.1.1 pending",
+  "ci": "v0.1.0 succeeded (46157266290); v0.1.1 unverified",
   "skillRouting": "deferred-until-joint-audit",
   "blockers": [
-    "first source collection workflow not yet verified",
-    "full security and installability review not completed",
-    "two redistribution licenses unconfirmed",
-    "scheduled checks require workflow on default branch"
+    "v0.1.1 workflow execution and release verification",
+    "Yuki001 redistribution license unconfirmed; external download only",
+    "full security and installability review not completed"
   ]
 }

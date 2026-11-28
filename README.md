@@ -1,27 +1,18 @@
 # AI-Game-Studio
 
-An open, installable collection of AI game-development and game-art Agent Skills.
+面向所有 AI 游戏开发者的公开技能资源库。保留原作者、版本和授权，不绑定 AI 厂商、引擎或发布平台。
 
-面向任何开发者的游戏开发与美术素材技能库。支持不同 AI 助手、游戏引擎和发布平台；不绑定 Bilibili Toy，不包含具体游戏项目。
+## 下载
 
-## 当前状态
+[GitHub Releases](https://github.com/a7987083/AI-Game-Studio/releases) — 下载 AI-Game-Studio-v0.1-source.zip。V0.1.0 已发布五套源码；V0.1.1 配置六套源码及一套外部获取入口，实际以 Release 清单为准。
 
-技能库筹备中：已登记七个上游来源，尚未批准或打包任何第三方源码，尚无正式 Release。
+解压新版 ZIP 后运行 python download-external.py，直接从 Yuki001 的上游下载第七套原始 ZIP（不会将它重新发布，也不会执行或安装上游代码）。无需 Python 时参见 EXTERNAL.md。
 
-## 目标
+## 来源与更新
 
-- 收集、分类和审计游戏策划、引擎开发、美术、动画、音频、测试与交付技能。
-- 保留经授权的独立源码备份、上游 Commit 与原始许可声明。
-- 自动检查上游更新，形成候选版本；经验证后再更新稳定版本。
-- 提供完整离线技能 ZIP、校验和、安装说明以及兼容 AI 客户端的安装方式。
-- 在完成联合审计后，再建立统一技能入口与冲突处理规则。
+- [七套来源](upstreams/collection.json)：固定 Commit、许可、源码范围和外部下载地址。
+- [原始源码快照](https://github.com/a7987083/AI-Game-Studio/tree/skill-snapshots)：历史合集独立保存。
+- [Actions](https://github.com/a7987083/AI-Game-Studio/actions)：每日检查候选版本；批准后更新 collection.json 并重新打包。不会盲目替换稳定版本。
+- [第三方授权说明](THIRD_PARTY_NOTICES.md)
 
-## 使用与发布
-
-未来用户可以从 GitHub Releases 下载稳定技能包并安装到自己的 AI 环境。GitHub 不负责生成游戏、图片或视频，不需要用户的生成服务 API Key。实际使用能力取决于目标 AI 环境和工具支持。
-
-详见 [来源登记](upstreams/registry.json)、[镜像与更新规范](docs/mirror-policy.md)、[第三方授权](THIRD_PARTY_NOTICES.md) 和 [路线图](ROADMAP.md)。
-
-## License
-
-第三方内容分别遵循其原始许可。未获再分发授权的来源只保留链接。自研部分的正式许可文件尚待添加；当前不提供可安装的第三方发行包。
+目前为源码集合预览版，不是已验收的通用安装器。保留各上游目录和技能说明；部分演示素材及可选组件未包含。不要直接执行未经审查的上游脚本。统一路由、依赖及安装兼容性、游戏生产验收属于后续工作。

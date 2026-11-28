@@ -2,11 +2,15 @@ name: V0.1 source collection
 
 on:
   push:
-    branches: [dev, main]
+    branches: [main]
     paths:
       - '.github/workflows/source-collection.yml'
       - 'upstreams/collection.json'
       - 'scripts/build_collection.py'
+      - 'scripts/download_external.py'
+      - 'scripts/check_upstreams.py'
+      - 'docs/MIT-terms.txt'
+      - 'docs/external-sources.md'
   workflow_dispatch:
   schedule:
     - cron: '23 3 * * *'
@@ -98,12 +102,12 @@ jobs:
           [[ "$SNAPSHOT_COMMIT" =~ ^[0-9a-f]{40}$ ]]
           [[ "$COLLECTION_KEY" =~ ^[0-9a-f]{16}$ ]]
           out="$RUNNER_TEMP/studio-collection"
-          tag="v0.1.0-preview.$COLLECTION_KEY"
+          tag="v0.1.1-preview.$COLLECTION_KEY"
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Preview release already exists; not overwriting."
           else
             gh release create "$tag" "$out/AI-Game-Studio-v0.1-source.zip" "$out/SHA256SUMS" \
               --repo "$GITHUB_REPOSITORY" --target "$SNAPSHOT_COMMIT" --prerelease \
               --title "V0.1 source collection preview $COLLECTION_KEY" \
-              --notes "Five pinned source collections with original licenses. Selected source scopes only; no unified router, universal installer, or completed security/runtime audit. See manifest.json inside ZIP. Two sources remain reference-only pending license confirmation."
+              --notes "Six pinned source collections with original license evidence; one external source downloaded directly by users. Selected source scopes only; no unified router, universal installer, or completed security/runtime audit. See manifest.json and EXTERNAL.md inside ZIP."
           fi

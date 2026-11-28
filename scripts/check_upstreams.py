@@ -61,11 +61,19 @@ def main():
     if args.validate_only:
         print(json.dumps({"valid": True, "count": len(rows)}))
         return 0
+    plan_path = ROOT / "upstreams" / "collection.json"
+    baseline = {}
+    if plan_path.is_file():
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        baseline = {r["id"]: r["commit"] for r in plan["sources"] + plan["excluded"] if r.get("commit")}
     results = []
     for i, row in enumerate(rows):
         if i:
             time.sleep(2)
-        results.append(check(row))
+        # Compare against the reviewed collection pin, not an empty stable lock.
+        result = check(dict(row, approvedCommit=baseline.get(row["id"], row["approvedCommit"])))
+        result["collectionPin"] = result.pop("approvedCommit")
+        results.append(result)
     print(json.dumps(results, indent=2))
     return int(any(r["status"] == "unavailable" for r in results))
 

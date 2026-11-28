@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "kind": "source-collection-preview",
-  "version": "0.1.0",
-  "approval": "Root software licenses and selected source/documentation paths reviewed at pinned revisions. Not a full security, dependency, installability, or asset clearance audit.",
+  "version": "0.1.1",
+  "approval": "Five root software licenses and OpenAI Game Studio's MIT plugin declaration reviewed. Selected source scopes only; no full security, dependency, installation or asset clearance audit.",
   "sources": [
     {
       "id": "gamedev",
@@ -108,18 +108,32 @@
         "install.sh"
       ],
       "excluded": "Generated website and repository automation."
+    },
+    {
+      "id": "openai-game-studio",
+      "repo": "openai/plugins",
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "license": "MIT",
+      "licenseEvidence": "plugin-manifest",
+      "licenseBlob": "5e44d10c60c6415130c5f8442e60577be257979c",
+      "scope": "plugins/game-studio",
+      "paths": [
+        ".codex-plugin",
+        "references",
+        "scripts",
+        "skills"
+      ],
+      "excluded": "Brand icons, unrelated plugins and repository assets. Original plugin manifest declares MIT; no standalone upstream LICENSE found."
     }
   ],
   "excluded": [
     {
       "id": "game-dev-skills",
       "repo": "Yuki001/game-dev-skills",
-      "reason": "No redistribution license confirmed; link only."
-    },
-    {
-      "id": "openai-game-studio",
-      "repo": "openai/plugins",
-      "reason": "No LICENSE at pinned root or plugin scope; plugin manifest alone not used as redistribution approval."
+      "commit": "ef297c3b2e04c1000c9a1b9df88bc0296423abfb",
+      "mode": "external-download",
+      "reason": "No redistribution license confirmed; downloaded directly by each user, never republished here.",
+      "downloadUrl": "https://github.com/Yuki001/game-dev-skills/archive/ef297c3b2e04c1000c9a1b9df88bc0296423abfb.zip"
     }
   ]
 }

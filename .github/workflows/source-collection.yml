@@ -1,0 +1,109 @@
+name: V0.1 source collection
+
+on:
+  push:
+    branches: [dev, main]
+    paths:
+      - '.github/workflows/source-collection.yml'
+      - 'upstreams/collection.json'
+      - 'scripts/build_collection.py'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-game-studio-source-collection
+  cancel-in-progress: false
+
+jobs:
+  check-upstream:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check candidate revisions (read only)
+        run: |
+          set -euo pipefail
+          python3 scripts/check_upstreams.py | tee "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+  collect:
+    if: github.event_name != 'schedule' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Validate own scripts and collect pinned sources
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests
+          python3 scripts/build_collection.py --out "$RUNNER_TEMP/studio-collection"
+        shell: bash
+      - name: Preserve collection on skill-snapshots branch
+        id: backup
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/studio-collection"
+          key="$(cat "$out/collection-id.txt")"
+          [[ "$key" =~ ^[0-9a-f]{16}$ ]]
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.hooksPath /dev/null
+          git config core.autocrlf false
+          if git ls-remote --exit-code --heads origin refs/heads/skill-snapshots; then
+            git fetch --no-tags origin refs/heads/skill-snapshots
+            git switch --create skill-snapshots FETCH_HEAD
+          else
+            code=$?
+            if [ "$code" -ne 2 ]; then exit "$code"; fi
+            git switch --orphan skill-snapshots
+            printf '# AI-Game-Studio source snapshots\n\nCollections keyed by ZIP SHA-256 prefix. See each manifest and license files.\n' > README.md
+            git add README.md
+          fi
+          dest="collections/$key"
+          if [ -e "$dest" ]; then
+            cmp "$dest/SHA256SUMS" "$out/SHA256SUMS"
+          else
+            mkdir -p "$dest"
+            cp -a "$out/bundle/." "$dest/"
+            cp "$out/SHA256SUMS" "$dest/"
+            git add -f -- "$dest"
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "archive: preserve source collection $key"
+            git push origin HEAD:refs/heads/skill-snapshots
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+      - name: Publish downloadable source-only preview
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOT_COMMIT: ${{ steps.backup.outputs.commit }}
+          COLLECTION_KEY: ${{ steps.backup.outputs.key }}
+        run: |
+          set -euo pipefail
+          [[ "$SNAPSHOT_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$COLLECTION_KEY" =~ ^[0-9a-f]{16}$ ]]
+          out="$RUNNER_TEMP/studio-collection"
+          tag="v0.1.0-preview.$COLLECTION_KEY"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Preview release already exists; not overwriting."
+          else
+            gh release create "$tag" "$out/AI-Game-Studio-v0.1-source.zip" "$out/SHA256SUMS" \
+              --repo "$GITHUB_REPOSITORY" --target "$SNAPSHOT_COMMIT" --prerelease \
+              --title "V0.1 source collection preview $COLLECTION_KEY" \
+              --notes "Five pinned source collections with original licenses. Selected source scopes only; no unified router, universal installer, or completed security/runtime audit. See manifest.json inside ZIP. Two sources remain reference-only pending license confirmation."
+          fi

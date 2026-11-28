@@ -1,13 +1,13 @@
-# Third-party candidates
+# Third-party sources
 
-No third-party source or asset is redistributed by this bootstrap. The registry records provisional root-license or plugin-manifest observations, not clearance for all files. Review exact commits and embedded asset/license notices before creating public mirrors or offline distributions. Keep original license and notice files.
+V0.1 preview selects software and documentation paths from five pinned projects. Exact revisions, root license blob IDs, exclusions and source URLs are in upstreams/collection.json. Original LICENSE, NOTICE and other applicable upstream notices remain within each source directory. No general claim is made about redistribution of excluded media.
 
-- Gamedev: Apache-2.0 (upstream LICENSE/NOTICE).
-- Sprite Forge: MIT (upstream LICENSE; code and documentation, asset scope requires review).
-- img2game2d: Apache-2.0 (upstream repository and supplied archive).
-- Yuki001/game-dev-skills: license unconfirmed; reference only, no mirror or redistribution.
-- OpenAI Game Studio: plugin manifest says MIT; verify plugin directory and asset scope, do not mirror entire monorepo by default.
-- Agentic Gamedev Skills: MIT (upstream LICENSE).
-- bindaksu/gamedev-skills: MIT (upstream LICENSE).
+- awesome-gamedev-agent-skills — Apache-2.0; original NOTICE retained.
+- agent-sprite-forge — MIT; original THIRD_PARTY_NOTICES.md retained, optional pixelfx external dependency not bundled.
+- img2game2d — Apache-2.0; example renders and exports excluded.
+- agentic-gamedev-skills — MIT; original plugin licenses retained.
+- bindaksu/gamedev-skills — MIT.
+- Yuki001/game-dev-skills — unconfirmed license; reference only.
+- OpenAI Game Studio — no LICENSE found at pinned root/plugin scope; reference only until confirmed.
 
-See upstreams/registry.json for source URLs.
+The collection is a source preview, not a full security or installation certification.

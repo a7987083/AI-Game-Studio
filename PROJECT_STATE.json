@@ -1,23 +1,21 @@
 {
-  "stage": "source-collection",
+  "stage": "v0.1-collection-workflow",
   "purpose": "public-installable-agent-skills-collection",
   "branch": "dev",
   "stableBaseline": null,
   "registeredSources": 7,
   "exactCandidatePins": 7,
-  "localVerifiedArchives": 4,
-  "approvedRevisions": 0,
-  "verifiedMirrors": 0,
+  "approvedPreviewSourceScopes": 5,
+  "referenceOnlySources": 2,
+  "verifiedPublicSnapshots": 0,
   "packagedSkills": 0,
-  "release": "none",
-  "ci": "not-configured",
-  "tests": "3 local source backup tests passed; live collection unverified",
+  "release": "pending-workflow",
+  "ci": "configured-awaiting-run",
   "skillRouting": "deferred-until-joint-audit",
   "blockers": [
-    "3 missing full source archives",
-    "local github.com DNS failure",
-    "file-level redistribution review",
-    "independent approved source backups",
-    "clean-environment install and release validation"
+    "first source collection workflow not yet verified",
+    "full security and installability review not completed",
+    "two redistribution licenses unconfirmed",
+    "scheduled checks require workflow on default branch"
   ]
 }

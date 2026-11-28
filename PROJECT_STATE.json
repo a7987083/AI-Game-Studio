@@ -1,0 +1,17 @@
+{
+  "stage": "bootstrap",
+  "branch": "dev",
+  "stableBaseline": "none",
+  "registeredSources": 7,
+  "approvedRevisions": 0,
+  "verifiedMirrors": 0,
+  "installedSkills": 0,
+  "ci": "not-configured",
+  "tests": "not-yet-run",
+  "device": "unverified",
+  "blockers": [
+    "network access for git clone",
+    "independent mirror repositories not created",
+    "exact revision and file-level licensing review"
+  ]
+}

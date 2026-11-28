@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "gamedev",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills.git",
+      "scope": ".",
+      "role": "game-development",
+      "license": "Apache-2.0",
+      "status": "candidate",
+      "approvedCommit": null,
+      "mirror": null,
+      "redistributionApproved": false
+    },
+    {
+      "id": "sprite-forge",
+      "repo": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge.git",
+      "scope": ".",
+      "role": "sprite-and-map-production",
+      "license": "MIT",
+      "status": "candidate",
+      "approvedCommit": null,
+      "mirror": null,
+      "redistributionApproved": false
+    },
+    {
+      "id": "img2game2d",
+      "repo": "MrFaraidun/img2game2d",
+      "url": "https://github.com/MrFaraidun/img2game2d.git",
+      "scope": ".",
+      "role": "asset-processing",
+      "license": "Apache-2.0",
+      "status": "candidate",
+      "approvedCommit": null,
+      "mirror": null,
+      "redistributionApproved": false
+    },
+    {
+      "id": "game-dev-skills",
+      "repo": "Yuki001/game-dev-skills",
+      "url": "https://github.com/Yuki001/game-dev-skills.git",
+      "scope": ".",
+      "role": "design-reference",
+      "license": "unconfirmed",
+      "status": "reference-only",
+      "approvedCommit": null,
+      "mirror": null,
+      "redistributionApproved": false
+    },
+    {
+      "id": "openai-game-studio",
+      "repo": "openai/plugins",
+      "url": "https://github.com/openai/plugins.git",
+      "scope": "plugins/game-studio",
+      "role": "visual-playtest",
+      "license": "MIT (plugin manifest; scope unverified)",
+      "status": "candidate",
+      "approvedCommit": null,
+      "mirror": null,
+      "redistributionApproved": false
+    },
+    {
+      "id": "agentic-gamedev",
+      "repo": "abagames/agentic-gamedev-skills",
+      "url": "https://github.com/abagames/agentic-gamedev-skills.git",
+      "scope": ".",
+      "role": "mechanics-and-regression",
+      "license": "MIT",
+      "status": "candidate",
+      "approvedCommit": null,
+      "mirror": null,
+      "redistributionApproved": false
+    },
+    {
+      "id": "bindaksu-gamedev",
+      "repo": "bindaksu/gamedev-skills",
+      "url": "https://github.com/bindaksu/gamedev-skills.git",
+      "scope": ".",
+      "role": "production-and-qa",
+      "license": "MIT",
+      "status": "candidate",
+      "approvedCommit": null,
+      "mirror": null,
+      "redistributionApproved": false
+    }
+  ]
+}
